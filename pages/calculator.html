@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mortgage Calculator — Meridian Realty Group</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    .page-hero {
+      padding-top: calc(var(--nav-h) + 64px);
+      padding-bottom: 64px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: start;
+      padding: 64px 0 96px;
+    }
+    .calc-inputs { display: flex; flex-direction: column; gap: 32px; }
+    .calc-group { display: flex; flex-direction: column; gap: 10px; }
+    .calc-group label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .range-wrap { display: flex; flex-direction: column; gap: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; height: 4px; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .range-labels .rv { color: var(--gold); font-weight: 600; font-size: 15px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* RESULTS PANEL */
+    .results-panel {
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+      background: var(--bg2);
+      border: 1px solid var(--border);
+    }
+    .results-header {
+      background: var(--gold);
+      color: #09090c;
+      padding: 28px;
+      text-align: center;
+    }
+    .results-header .label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+    .results-header .monthly {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px; font-weight: 400; line-height: 1;
+    }
+    .results-header .sub { font-size: 12px; margin-top: 6px; opacity: 0.7; }
+    .results-body { padding: 24px; }
+    .breakdown-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .breakdown-item:last-child { border-bottom: none; }
+    .bi-label { font-size: 13px; color: var(--text2); }
+    .bi-val   { font-size: 14px; font-weight: 500; color: var(--text); }
+    .bi-val.gold { color: var(--gold); }
+
+    /* AMORTIZATION */
+    .amort-section { padding-bottom: 80px; }
+    .amort-table-wrap { overflow-x: auto; margin-top: 24px; }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: var(--bg2); color: var(--muted);
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 600; padding: 12px 16px; text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+    thead th:first-child { text-align: left; }
+    tbody td { padding: 12px 16px; text-align: right; border-bottom: 1px solid var(--border); color: var(--text2); }
+    tbody td:first-child { text-align: left; color: var(--text); font-weight: 500; }
+    tbody tr:hover td { background: var(--bg2); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* DOUGHNUT (CSS only) */
+    .chart-wrap { padding: 24px; display: flex; align-items: center; gap: 24px; }
+    .donut-chart {
+      width: 120px; height: 120px; border-radius: 50%;
+      flex-shrink: 0;
+      background: conic-gradient(var(--gold) 0% 65%, #1a3a6a 65% 80%, #163d2a 80% 92%, #3a1a1a 92% 100%);
+    }
+    .donut-inner {
+      position: relative;
+      width: 120px; height: 120px;
+      flex-shrink: 0;
+    }
+    .donut-inner::after {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      background: var(--bg2);
+      border-radius: 50%;
+    }
+    .legend { display: flex; flex-direction: column; gap: 10px; }
+    .leg { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text2); }
+    .leg-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+    @media (max-width: 1024px) {
+      .calc-layout { grid-template-columns: 1fr; }
+      .results-panel { position: static; }
+    }
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<script src="../js/global.js"></script>
+<script>injectNav('Calculator');</script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb" style="margin-bottom:16px;">
+      <a href="../index.html">Home</a><span class="sep">›</span><span class="current">Mortgage Calculator</span>
+    </div>
+    <div class="eyebrow" style="margin-bottom:14px;">Financial Tools</div>
+    <h1 style="font-size:clamp(28px,4vw,52px);font-weight:400;">Mortgage Calculator</h1>
+    <p style="color:var(--text2);max-width:480px;margin-top:16px;">Estimate your monthly payments and total costs. Adjust inputs in real time to explore different scenarios.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="calc-layout">
+
+    <!-- INPUTS -->
+    <div class="calc-inputs">
+      <h2 style="font-size:22px;font-weight:400;margin-bottom:8px;">Loan Details</h2>
+
+      <div class="calc-group">
+        <label>Home Price — <span class="rv" id="lPriceLabel">$500,000</span></label>
+        <div class="range-wrap">
+          <input type="range" id="lPrice" min="50000" max="6000000" step="10000" value="500000" oninput="runCalc()"/>
+          <div class="range-labels"><span>$50k</span><span>$6M</span></div>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <label>Down Payment — <span class="rv" id="lDownLabel">20% · $100,000</span></label>
+        <div class="range-wrap">
+          <input type="range" id="lDown" min="3" max="60" step="1" value="20" oninput="runCalc()"/>
+          <div class="range-labels"><span>3%</span><span>60%</span></div>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <label>Interest Rate — <span class="rv" id="lRateLabel">6.5%</span></label>
+        <div class="range-wrap">
+          <input type="range" id="lRate" min="1" max="14" step="0.1" value="6.5" oninput="runCalc()"/>
+          <div class="range-labels"><span>1%</span><span>14%</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="calc-group">
+          <label>Loan Term</label>
+          <select class="form-control" id="lTerm" onchange="runCalc()">
+            <option value="30">30 Years (Fixed)</option>
+            <option value="20">20 Years</option>
+            <option value="15">15 Years</option>
+            <option value="10">10 Years</option>
+          </select>
+        </div>
+        <div class="calc-group">
+          <label>Loan Type</label>
+          <select class="form-control" id="lType">
+            <option>Fixed Rate</option>
+            <option>ARM (5/1)</option>
+            <option>FHA Loan</option>
+            <option>VA Loan</option>
+          </select>
+        </div>
+      </div>
+
+      <hr class="divider"/>
+      <h3 style="font-size:18px;font-weight:400;">Additional Costs</h3>
+
+      <div class="two-col">
+        <div class="calc-group">
+          <label>Annual Property Tax ($)</label>
+          <input class="form-control" type="number" id="lTax" value="6000" oninput="runCalc()" min="0"/>
+        </div>
+        <div class="calc-group">
+          <label>Annual Insurance ($)</label>
+          <input class="form-control" type="number" id="lIns" value="1800" oninput="runCalc()" min="0"/>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="calc-group">
+          <label>Monthly HOA ($)</label>
+          <input class="form-control" type="number" id="lHoa" value="0" oninput="runCalc()" min="0"/>
+        </div>
+        <div class="calc-group">
+          <label>Monthly PMI ($)</label>
+          <input class="form-control" type="number" id="lPmi" value="0" oninput="runCalc()" min="0"/>
+        </div>
+      </div>
+
+      <a href="contact.html" class="btn btn-gold" style="justify-content:center;margin-top:8px;">Speak to a Mortgage Expert</a>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-panel">
+      <div class="results-header">
+        <div class="label">Monthly Payment</div>
+        <div class="monthly" id="rMonthly">$—</div>
+        <div class="sub">Principal · Interest · Tax · Insurance</div>
+      </div>
+      <div class="chart-wrap">
+        <div class="donut-inner">
+          <div class="donut-chart" id="donutChart"></div>
+        </div>
+        <div class="legend">
+          <div class="leg"><div class="leg-dot" style="background:var(--gold);"></div>Principal & Interest</div>
+          <div class="leg"><div class="leg-dot" style="background:#1a3a6a;"></div>Property Tax</div>
+          <div class="leg"><div class="leg-dot" style="background:#163d2a;"></div>Insurance</div>
+          <div class="leg"><div class="leg-dot" style="background:#3a1a1a;"></div>HOA / PMI</div>
+        </div>
+      </div>
+      <div class="results-body">
+        <div class="breakdown-item"><span class="bi-label">Principal & Interest</span><span class="bi-val" id="rPI">—</span></div>
+        <div class="breakdown-item"><span class="bi-label">Property Tax / mo</span><span class="bi-val" id="rTax">—</span></div>
+        <div class="breakdown-item"><span class="bi-label">Insurance / mo</span><span class="bi-val" id="rIns">—</span></div>
+        <div class="breakdown-item"><span class="bi-label">HOA + PMI / mo</span><span class="bi-val" id="rExtra">—</span></div>
+        <hr class="divider" style="margin:8px 0;"/>
+        <div class="breakdown-item"><span class="bi-label">Loan Amount</span><span class="bi-val gold" id="rLoan">—</span></div>
+        <div class="breakdown-item"><span class="bi-label">Down Payment</span><span class="bi-val" id="rDown">—</span></div>
+        <div class="breakdown-item"><span class="bi-label">Total Interest Paid</span><span class="bi-val" id="rTotalInt">—</span></div>
+        <div class="breakdown-item"><span class="bi-label">Total Cost of Loan</span><span class="bi-val gold" id="rTotalCost">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AMORTIZATION -->
+  <div class="amort-section">
+    <div class="eyebrow" style="margin-bottom:12px;">Amortization Schedule</div>
+    <h2 style="font-size:26px;font-weight:400;margin-bottom:4px;">Year-by-Year Breakdown</h2>
+    <p style="color:var(--text2);font-size:13px;margin-bottom:24px;">How your payments split between principal and interest over the life of the loan.</p>
+    <div class="amort-table-wrap">
+      <table id="amortTable">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Principal Paid</th>
+            <th>Interest Paid</th>
+            <th>Total Paid</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody id="amortBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function runCalc() {
+  const price   = +document.getElementById('lPrice').value;
+  const downPct = +document.getElementById('lDown').value;
+  const rate    = +document.getElementById('lRate').value;
+  const term    = +document.getElementById('lTerm').value;
+  const tax     = +(document.getElementById('lTax').value || 0);
+  const ins     = +(document.getElementById('lIns').value || 0);
+  const hoa     = +(document.getElementById('lHoa').value || 0);
+  const pmi     = +(document.getElementById('lPmi').value || 0);
+
+  // Update labels
+  document.getElementById('lPriceLabel').textContent = fmtUSD(price);
+  const down = price * downPct / 100;
+  document.getElementById('lDownLabel').textContent  = `${downPct}% · ${fmtUSD(down)}`;
+  document.getElementById('lRateLabel').textContent  = rate.toFixed(1) + '%';
+
+  const result = calcMortgage({ price, downPct, rate, termYrs: term, tax, ins });
+  const extra  = hoa + pmi;
+  const total  = result.total + extra;
+
+  document.getElementById('rMonthly').textContent   = fmtUSD(total) + '/mo';
+  document.getElementById('rPI').textContent        = fmtUSD(result.pi);
+  document.getElementById('rTax').textContent       = fmtUSD(result.taxMo);
+  document.getElementById('rIns').textContent       = fmtUSD(result.insMo);
+  document.getElementById('rExtra').textContent     = fmtUSD(extra);
+  document.getElementById('rLoan').textContent      = fmtUSD(result.loan);
+  document.getElementById('rDown').textContent      = fmtUSD(down);
+  document.getElementById('rTotalInt').textContent  = fmtUSD(result.totalInt);
+  document.getElementById('rTotalCost').textContent = fmtUSD(result.loan + result.totalInt);
+
+  // Donut chart
+  const piPct  = Math.round((result.pi / total) * 100);
+  const taxPct = Math.round((result.taxMo / total) * 100);
+  const insPct = Math.round((result.insMo / total) * 100);
+  const extPct = 100 - piPct - taxPct - insPct;
+  document.getElementById('donutChart').style.background =
+    `conic-gradient(var(--gold) 0% ${piPct}%, #1a3a6a ${piPct}% ${piPct+taxPct}%, #163d2a ${piPct+taxPct}% ${piPct+taxPct+insPct}%, #3a1a1a ${piPct+taxPct+insPct}% 100%)`;
+
+  // Amortization
+  buildAmortization(result.loan, rate, term);
+}
+
+function buildAmortization(loan, annualRate, termYrs) {
+  const mr = annualRate / 100 / 12;
+  const months = termYrs * 12;
+  const payment = mr > 0
+    ? loan * mr * Math.pow(1+mr,months) / (Math.pow(1+mr,months)-1)
+    : loan / months;
+
+  let balance = loan;
+  let rows = '';
+  for (let y = 1; y <= termYrs; y++) {
+    let yearPrincipal = 0, yearInterest = 0, yearTotal = 0;
+    for (let m = 0; m < 12; m++) {
+      if (balance <= 0) break;
+      const intPmt = balance * mr;
+      const prinPmt = Math.min(payment - intPmt, balance);
+      yearInterest  += intPmt;
+      yearPrincipal += prinPmt;
+      yearTotal += payment;
+      balance   -= prinPmt;
+    }
+    rows += `<tr>
+      <td>Year ${y}</td>
+      <td>${fmtUSD(yearPrincipal)}</td>
+      <td>${fmtUSD(yearInterest)}</td>
+      <td>${fmtUSD(yearTotal)}</td>
+      <td>${fmtUSD(Math.max(balance,0))}</td>
+    </tr>`;
+    if (balance <= 0) break;
+  }
+  document.getElementById('amortBody').innerHTML = rows;
+}
+
+// Pre-fill from URL param
+document.addEventListener('DOMContentLoaded', () => {
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('price')) {
+    const price = Math.min(+p.get('price'), 6000000);
+    document.getElementById('lPrice').value = price;
+  }
+  runCalc();
+});
+</script>
+
+<script>injectFooter();</script>
+</body>
+</html>

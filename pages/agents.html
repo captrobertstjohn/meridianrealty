@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Agents — Meridian Realty Group</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    .page-hero {
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 80px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      right: -100px; top: -100px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,110,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .agents-full-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin: 56px 0;
+    }
+    .agent-full-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .agent-full-card:hover { border-color: rgba(200,169,110,0.3); }
+    .afc-left {
+      background: var(--bg3);
+      padding: 36px 28px;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .afc-avatar {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid rgba(200,169,110,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 36px; color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .afc-name { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 4px; }
+    .afc-role { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .afc-markets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .afc-market { font-size: 10px; padding: 4px 10px; background: var(--gold-dim); border: 1px solid rgba(200,169,110,0.2); color: var(--gold); letter-spacing: 0.06em; }
+
+    .afc-right { padding: 32px 36px; }
+    .afc-bio { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 24px; }
+    .afc-stats-row { display: flex; gap: 28px; margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .afc-stat .n { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); display: block; }
+    .afc-stat .l { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .afc-contact { display: flex; flex-direction: column; gap: 8px; }
+    .afc-link { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 10px; transition: color 0.2s; }
+    .afc-link:hover { color: var(--gold); }
+    .afc-link svg { color: var(--gold); flex-shrink: 0; }
+
+    /* TEAM VALUES */
+    .values { background: var(--bg2); padding: 80px 0; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 48px;
+    }
+    .value-card {
+      padding: 40px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .value-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px; font-weight: 400;
+      color: rgba(200,169,110,0.2);
+      line-height: 1; margin-bottom: 20px;
+    }
+    .value-card h3 { font-size: 20px; margin-bottom: 10px; }
+    .value-card p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+    /* JOIN */
+    .join-band {
+      background: var(--gold-dim);
+      border-top: 1px solid rgba(200,169,110,0.2);
+      border-bottom: 1px solid rgba(200,169,110,0.2);
+      padding: 64px 0;
+    }
+    .join-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px; flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .agents-full-grid { grid-template-columns: 1fr; }
+      .agent-full-card { grid-template-columns: 1fr; }
+      .afc-left { border-right: none; border-bottom: 1px solid var(--border); padding: 28px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<script src="../js/global.js"></script>
+<script>injectNav('Agents');</script>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb" style="margin-bottom:20px;">
+      <a href="../index.html">Home</a><span class="sep">›</span><span class="current">Agents</span>
+    </div>
+    <div class="eyebrow" style="margin-bottom:16px;">Our Team</div>
+    <h1 style="font-size:clamp(32px,5vw,60px);font-weight:400;max-width:600px;">
+      Meet the Experts<br>Behind <em style="font-style:italic;color:var(--gold)">Every Deal</em>
+    </h1>
+    <p style="color:var(--text2);max-width:500px;margin-top:20px;font-size:16px;">
+      Our agents bring deep market knowledge, relentless dedication, and genuine passion for helping clients achieve their real estate goals.
+    </p>
+  </div>
+</div>
+
+<!-- AGENTS -->
+<section class="section">
+  <div class="container">
+    <div class="agents-full-grid" id="agentsFull"></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<div class="values">
+  <div class="container">
+    <div class="eyebrow reveal" style="margin-bottom:14px;">What Drives Us</div>
+    <h2 style="font-size:clamp(28px,4vw,44px);font-weight:400;" class="reveal">Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-num">01</div>
+        <h3>Integrity</h3>
+        <p>We operate with complete transparency. Every recommendation we make is driven by your best interests — not commission.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-num">02</div>
+        <h3>Expertise</h3>
+        <p>Our agents average 10+ years of experience and hold deep specializations across residential, commercial, and investment markets.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-num">03</div>
+        <h3>Results</h3>
+        <p>We measure success by our clients' outcomes — faster closings, better prices, and long-term relationships that extend well beyond the transaction.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN BAND -->
+<div class="join-band">
+  <div class="container">
+    <div class="join-inner">
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px;">Join Our Team</div>
+        <h2 style="font-size:clamp(24px,3vw,38px);font-weight:400;margin-bottom:8px;">Are You a Real Estate Professional?</h2>
+        <p style="color:var(--text2);max-width:480px;">We're always looking for talented, driven agents to join the Meridian family. Competitive splits, full marketing support, and a culture that puts clients first.</p>
+      </div>
+      <a href="contact.html" class="btn btn-gold" style="flex-shrink:0;">Apply to Join →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('agentsFull').innerHTML = AGENTS.map(a => `
+    <div class="agent-full-card reveal">
+      <div class="afc-left">
+        <div class="afc-avatar">${a.initials}</div>
+        <div class="afc-name">${a.name}</div>
+        <div class="afc-role">${a.role}</div>
+        <div class="afc-markets">
+          ${a.markets.map(m => `<span class="afc-market">${m}</span>`).join('')}
+        </div>
+      </div>
+      <div class="afc-right">
+        <p class="afc-bio">${a.bio}</p>
+        <div class="afc-stats-row">
+          <div class="afc-stat"><span class="n">${a.deals}</span><span class="l">Deals Closed</span></div>
+          <div class="afc-stat"><span class="n">${a.years}yr</span><span class="l">Experience</span></div>
+          <div class="afc-stat"><span class="n">${a.volume}</span><span class="l">Volume</span></div>
+        </div>
+        <div class="afc-contact">
+          <a href="tel:${a.phone}" class="afc-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.08 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            ${a.phone}
+          </a>
+          <a href="mailto:${a.email}" class="afc-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            ${a.email}
+          </a>
+          <a href="contact.html" class="btn btn-gold" style="margin-top:8px;font-size:11px;justify-content:center;">Contact ${a.name.split(' ')[0]}</a>
+        </div>
+      </div>
+    </div>`).join('');
+
+  setTimeout(() => initReveal(), 50);
+});
+</script>
+
+<script>injectFooter();</script>
+</body>
+</html>

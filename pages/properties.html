@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Browse all properties — buy, rent, and commercial listings from Meridian Realty Group."/>
+  <title>Properties — Meridian Realty Group</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    .page-header {
+      padding-top: calc(var(--nav-h) + 56px);
+      padding-bottom: 48px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .filters-bar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 80;
+    }
+    .filters-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 10px 16px;
+      font-size: 12px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .filter-select:focus { border-color: var(--gold); color: var(--text); }
+    .filter-count { margin-left: auto; font-size: 13px; color: var(--muted); }
+    .filter-count span { color: var(--gold); font-weight: 500; }
+    .view-toggle { display: flex; gap: 4px; }
+    .view-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 16px;
+    }
+    .view-btn.active, .view-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .props-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+      min-height: 60vh;
+    }
+    .props-sidebar {
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      padding: 32px 24px;
+      position: sticky;
+      top: calc(var(--nav-h) + 72px);
+      height: calc(100vh - var(--nav-h) - 72px);
+      overflow-y: auto;
+    }
+    .sidebar-section { margin-bottom: 32px; }
+    .sidebar-section h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .type-btns { display: flex; flex-direction: column; gap: 4px; }
+    .type-btn {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text2);
+      background: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+      font-family: 'Jost', sans-serif;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .type-btn:hover { color: var(--gold); border-color: var(--border); }
+    .type-btn.active { color: var(--gold); background: var(--gold-dim); border-color: rgba(200,169,110,0.2); }
+    .type-btn .cnt { font-size: 11px; color: var(--muted); }
+    .range-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .range-row .rval { color: var(--gold); font-weight: 500; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; margin: 8px 0; }
+    .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+    .cb-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; color: var(--text2); }
+    .cb-item input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
+    .cb-item:hover { color: var(--text); }
+    .clear-btn {
+      width: 100%; padding: 12px; background: none; border: 1px solid var(--border);
+      color: var(--muted); font-family: 'Jost', sans-serif; font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .clear-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .props-main { padding: 32px 40px; }
+    .props-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .props-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .no-results {
+      text-align: center;
+      padding: 80px 0;
+      color: var(--muted);
+    }
+    .no-results h3 { font-size: 24px; margin-bottom: 12px; color: var(--text2); }
+
+    @media (max-width: 1024px) {
+      .props-layout { grid-template-columns: 1fr; }
+      .props-sidebar { display: none; }
+      .props-grid-3, .props-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .props-grid-3, .props-grid-2 { grid-template-columns: 1fr; }
+      .props-main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<script src="../js/global.js"></script>
+<script>injectNav('Properties');</script>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb" style="margin-bottom:16px;">
+      <a href="../index.html">Home</a><span class="sep">›</span><span class="current">Properties</span>
+    </div>
+    <div class="eyebrow" style="margin-bottom:12px;">All Listings</div>
+    <h1 style="font-size:clamp(28px,4vw,46px);font-weight:400;">Browse Properties</h1>
+  </div>
+</div>
+
+<!-- FILTERS BAR -->
+<div class="filters-bar">
+  <div class="container">
+    <div class="filters-inner">
+      <select class="filter-select" id="sortSelect" onchange="applyFilters()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="newest">Newest First</option>
+      </select>
+      <select class="filter-select" id="bedsFilter" onchange="applyFilters()">
+        <option value="">Any Beds</option>
+        <option value="1">1+ Beds</option>
+        <option value="2">2+ Beds</option>
+        <option value="3">3+ Beds</option>
+        <option value="4">4+ Beds</option>
+      </select>
+      <select class="filter-select" id="propTypeFilter" onchange="applyFilters()">
+        <option value="">Any Type</option>
+        <option>House</option>
+        <option>Apartment</option>
+        <option>Condo</option>
+        <option>Office</option>
+        <option>Retail</option>
+      </select>
+      <div class="filter-count">Showing <span id="resultCount">0</span> properties</div>
+      <div class="view-toggle">
+        <button class="view-btn active" id="grid3Btn" onclick="setView(3)" title="3-column grid">⊞</button>
+        <button class="view-btn" id="grid2Btn" onclick="setView(2)" title="2-column grid">▣</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="props-layout">
+  <!-- SIDEBAR -->
+  <aside class="props-sidebar">
+    <!-- Type Filter -->
+    <div class="sidebar-section">
+      <h4>Listing Type</h4>
+      <div class="type-btns">
+        <button class="type-btn" data-type="" onclick="setSidebarType('',this)">
+          All Types <span class="cnt" id="cnt-all"></span>
+        </button>
+        <button class="type-btn" data-type="sale" onclick="setSidebarType('sale',this)">
+          For Sale <span class="cnt" id="cnt-sale"></span>
+        </button>
+        <button class="type-btn" data-type="rent" onclick="setSidebarType('rent',this)">
+          For Rent <span class="cnt" id="cnt-rent"></span>
+        </button>
+        <button class="type-btn" data-type="commercial" onclick="setSidebarType('commercial',this)">
+          Commercial <span class="cnt" id="cnt-commercial"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Price -->
+    <div class="sidebar-section">
+      <h4>Max Price</h4>
+      <input type="range" id="priceRange" min="0" max="6000000" step="50000" value="6000000" oninput="updatePriceLabel(); applyFilters()"/>
+      <div class="range-row">
+        <span>Any</span>
+        <span class="rval" id="priceRangeLabel">$6M+</span>
+      </div>
+    </div>
+
+    <!-- Bedrooms -->
+    <div class="sidebar-section">
+      <h4>Min Bedrooms</h4>
+      <div class="type-btns" style="flex-direction:row;flex-wrap:wrap;">
+        <button class="type-btn active" style="padding:8px 12px;" data-beds="" onclick="setSidebarBeds('',this)">Any</button>
+        <button class="type-btn" style="padding:8px 12px;" data-beds="1" onclick="setSidebarBeds('1',this)">1+</button>
+        <button class="type-btn" style="padding:8px 12px;" data-beds="2" onclick="setSidebarBeds('2',this)">2+</button>
+        <button class="type-btn" style="padding:8px 12px;" data-beds="3" onclick="setSidebarBeds('3',this)">3+</button>
+        <button class="type-btn" style="padding:8px 12px;" data-beds="4" onclick="setSidebarBeds('4',this)">4+</button>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="sidebar-section">
+      <h4>Features</h4>
+      <div class="checkbox-group">
+        <label class="cb-item"><input type="checkbox" value="Pool" onchange="applyFilters()"> Pool</label>
+        <label class="cb-item"><input type="checkbox" value="Garage" onchange="applyFilters()"> Garage</label>
+        <label class="cb-item"><input type="checkbox" value="Garden" onchange="applyFilters()"> Garden / Yard</label>
+        <label class="cb-item"><input type="checkbox" value="Gym" onchange="applyFilters()"> Gym</label>
+        <label class="cb-item"><input type="checkbox" value="View" onchange="applyFilters()"> Views</label>
+      </div>
+    </div>
+
+    <button class="clear-btn" onclick="clearFilters()">Clear All Filters</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="props-main">
+    <div class="props-grid-3" id="propsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none;">
+      <h3>No properties found</h3>
+      <p>Try adjusting your filters to see more results.</p>
+      <button class="btn btn-ghost" style="margin-top:24px;" onclick="clearFilters()">Clear Filters</button>
+    </div>
+  </main>
+</div>
+
+<script>
+let currentType = '';
+let currentBeds = '';
+let currentView = 3;
+
+function setSidebarType(type, btn) {
+  currentType = type;
+  document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+function setSidebarBeds(beds, btn) {
+  currentBeds = beds;
+  document.querySelectorAll('[data-beds]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+function updatePriceLabel() {
+  const v = +document.getElementById('priceRange').value;
+  document.getElementById('priceRangeLabel').textContent = v >= 6000000 ? '$6M+' : '$' + (v/1000).toFixed(0) + 'k';
+}
+function setView(n) {
+  currentView = n;
+  const grid = document.getElementById('propsGrid');
+  grid.className = n === 3 ? 'props-grid-3' : 'props-grid-2';
+  document.getElementById('grid3Btn').classList.toggle('active', n===3);
+  document.getElementById('grid2Btn').classList.toggle('active', n===2);
+}
+function applyFilters() {
+  let props = [...PROPERTIES];
+  const maxPrice = +document.getElementById('priceRange').value;
+  const sort = document.getElementById('sortSelect').value;
+  const bedsF = document.getElementById('bedsFilter').value || currentBeds;
+  const ptF   = document.getElementById('propTypeFilter').value;
+
+  if (currentType) props = props.filter(p => p.type === currentType);
+  if (maxPrice < 6000000) props = props.filter(p => p.price <= maxPrice);
+  if (bedsF)  props = props.filter(p => p.beds && p.beds >= +bedsF);
+  if (ptF)    props = props.filter(p => p.propType === ptF);
+
+  // Feature checkboxes
+  const checked = [...document.querySelectorAll('.checkbox-group input:checked')].map(c => c.value);
+  if (checked.includes('Pool'))   props = props.filter(p => p.features.some(f => f.toLowerCase().includes('pool')));
+  if (checked.includes('Garage')) props = props.filter(p => p.garage > 0);
+  if (checked.includes('Garden')) props = props.filter(p => p.features.some(f => f.toLowerCase().includes('garden') || f.toLowerCase().includes('yard') || f.toLowerCase().includes('lot')));
+  if (checked.includes('Gym'))    props = props.filter(p => p.features.some(f => f.toLowerCase().includes('gym')));
+  if (checked.includes('View'))   props = props.filter(p => p.features.some(f => f.toLowerCase().includes('view')));
+
+  if (sort === 'price-asc')  props.sort((a,b) => a.price - b.price);
+  if (sort === 'price-desc') props.sort((a,b) => b.price - a.price);
+  if (sort === 'newest')     props.sort((a,b) => b.year - a.year);
+
+  document.getElementById('resultCount').textContent = props.length;
+  const grid = document.getElementById('propsGrid');
+  const noRes = document.getElementById('noResults');
+
+  if (props.length === 0) {
+    grid.innerHTML = '';
+    noRes.style.display = 'block';
+  } else {
+    noRes.style.display = 'none';
+    grid.innerHTML = props.map(renderPropCard).join('');
+    setTimeout(() => initReveal(), 50);
+  }
+  // fix links for /pages/ subfolder
+  grid.querySelectorAll('a.prop-overlay-link').forEach(a => {
+    a.href = a.href.replace('property-detail.html', 'property-detail.html');
+  });
+}
+function clearFilters() {
+  currentType = '';
+  currentBeds = '';
+  document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-type=""]').classList.add('active');
+  document.querySelectorAll('[data-beds]').forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-beds=""]').classList.add('active');
+  document.getElementById('priceRange').value = 6000000;
+  document.getElementById('bedsFilter').value = '';
+  document.getElementById('propTypeFilter').value = '';
+  document.getElementById('sortSelect').value = 'default';
+  document.querySelectorAll('.checkbox-group input').forEach(c => c.checked = false);
+  updatePriceLabel();
+  applyFilters();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Read URL params
+  const params = new URLSearchParams(window.location.search);
+  const typeParam = params.get('type');
+  if (typeParam) {
+    currentType = typeParam;
+    const btn = document.querySelector(`[data-type="${typeParam}"]`);
+    if (btn) { document.querySelectorAll('[data-type]').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  }
+
+  // Counts
+  document.getElementById('cnt-all').textContent        = PROPERTIES.length;
+  document.getElementById('cnt-sale').textContent       = PROPERTIES.filter(p=>p.type==='sale').length;
+  document.getElementById('cnt-rent').textContent       = PROPERTIES.filter(p=>p.type==='rent').length;
+  document.getElementById('cnt-commercial').textContent = PROPERTIES.filter(p=>p.type==='commercial').length;
+
+  updatePriceLabel();
+  applyFilters();
+});
+</script>
+
+<script>injectFooter();</script>
+</body>
+</html>

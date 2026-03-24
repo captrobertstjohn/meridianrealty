@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Property Detail — Meridian Realty Group</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    .detail-hero { position: relative; height: 560px; overflow: hidden; margin-top: var(--nav-h); }
+    .detail-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,12,0.7) 0%, transparent 60%); }
+    .detail-hero-badges { position: absolute; bottom: 32px; left: 48px; display: flex; gap: 10px; }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 48px;
+      padding: 48px 0 80px;
+    }
+    .detail-main {}
+    .detail-price-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 8px; flex-wrap: wrap; gap: 16px;
+    }
+    .detail-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px; font-weight: 400; color: var(--gold); line-height: 1;
+    }
+    .detail-title { font-size: clamp(22px, 3vw, 34px); margin-bottom: 8px; }
+    .detail-address { font-size: 15px; color: var(--text2); margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+
+    .detail-stats {
+      display: flex; gap: 0; background: var(--bg2);
+      border: 1px solid var(--border); margin-bottom: 36px;
+    }
+    .ds {
+      flex: 1; padding: 20px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .ds:last-child { border-right: none; }
+    .ds .dv { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text); }
+    .ds .dl { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .desc-text { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 36px; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-bottom: 36px;
+    }
+    .feat-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px; background: var(--bg3);
+      border: 1px solid var(--border); font-size: 13px; color: var(--text2);
+    }
+    .feat-pill::before { content: '◈'; color: var(--gold); font-size: 10px; }
+
+    /* SIDEBAR */
+    .detail-sidebar {}
+    .sidebar-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      padding: 28px; margin-bottom: 16px;
+    }
+    .sidebar-card h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; color: var(--text2); }
+    .sidebar-agent-info { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .sa-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--bg3); border: 2px solid rgba(200,169,110,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .sa-name { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+    .sa-role { font-size: 12px; color: var(--gold); }
+    .contact-form-mini { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Map placeholder */
+    .map-placeholder {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px;
+      color: var(--muted); font-size: 13px;
+      margin-bottom: 36px;
+    }
+    .map-placeholder span { font-size: 32px; }
+
+    /* Related */
+    .related-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+
+    @media (max-width: 1024px) {
+      .detail-layout { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .detail-hero { height: 320px; }
+      .detail-hero-badges { left: 20px; bottom: 20px; }
+      .detail-stats { flex-wrap: wrap; }
+      .ds { min-width: 50%; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<script src="../js/global.js"></script>
+<script>injectNav('Properties');</script>
+
+<div id="pageContent"><!-- JS injected --></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'));
+  const prop = PROPERTIES.find(p => p.id === id) || PROPERTIES[0];
+  const agent = AGENTS.find(a => a.name === prop.agent) || AGENTS[0];
+
+  document.title = `${prop.title} — Meridian Realty`;
+
+  const badgeClass = prop.type === 'sale' ? 'badge-sale' : prop.type === 'rent' ? 'badge-rent' : 'badge-commercial';
+  const badgeLabel = prop.type === 'sale' ? 'For Sale' : prop.type === 'rent' ? 'For Rent' : 'Commercial';
+
+  const related = PROPERTIES.filter(p => p.id !== prop.id && p.type === prop.type).slice(0, 3);
+
+  document.getElementById('pageContent').innerHTML = `
+    <!-- HERO -->
+    <div class="detail-hero">
+      <img src="${prop.img}" alt="${prop.title}"/>
+      <div class="detail-hero-overlay"></div>
+      <div class="detail-hero-badges">
+        <span class="prop-badge ${badgeClass}" style="position:static;">${badgeLabel}</span>
+        ${prop.featured ? '<span class="prop-badge badge-featured" style="position:static;">Featured</span>' : ''}
+      </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 0;">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a><span class="sep">›</span>
+          <a href="properties.html">Properties</a><span class="sep">›</span>
+          <span class="current">${prop.title}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL BODY -->
+    <div class="container">
+      <div class="detail-layout">
+        <!-- MAIN -->
+        <div class="detail-main">
+          <div class="detail-price-row" style="margin-top:8px;">
+            <div class="detail-price">${prop.priceDisplay}</div>
+            <button class="btn btn-outline" style="font-size:11px;" onclick="toggleSave(${prop.id}, this)">
+              ♡ Save Property
+            </button>
+          </div>
+          <h1 class="detail-title">${prop.title}</h1>
+          <div class="detail-address">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${prop.address}, ${prop.city}
+          </div>
+
+          <!-- STATS -->
+          <div class="detail-stats">
+            ${prop.beds ? `<div class="ds"><div class="dv">${prop.beds}</div><div class="dl">Bedrooms</div></div>` : ''}
+            <div class="ds"><div class="dv">${prop.baths}</div><div class="dl">Bathrooms</div></div>
+            <div class="ds"><div class="dv">${prop.sqft.toLocaleString()}</div><div class="dl">Sq Ft</div></div>
+            <div class="ds"><div class="dv">${prop.year}</div><div class="dl">Year Built</div></div>
+            ${prop.garage ? `<div class="ds"><div class="dv">${prop.garage}</div><div class="dl">Garage</div></div>` : ''}
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="section-label">About This Property</div>
+          <p class="desc-text">${prop.description}</p>
+
+          <!-- FEATURES -->
+          <div class="section-label">Features & Amenities</div>
+          <div class="features-grid">
+            ${prop.features.map(f => `<div class="feat-pill">${f}</div>`).join('')}
+          </div>
+
+          <!-- MAP PLACEHOLDER -->
+          <div class="section-label">Location</div>
+          <div class="map-placeholder">
+            <span>📍</span>
+            <div>${prop.address}, ${prop.city}</div>
+            <div style="font-size:11px;margin-top:4px;">Integrate Google Maps API to display live map</div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="detail-sidebar">
+          <!-- AGENT -->
+          <div class="sidebar-card">
+            <h4>Your Agent</h4>
+            <div class="sidebar-agent-info">
+              <div class="sa-avatar">${agent.initials}</div>
+              <div>
+                <div class="sa-name">${agent.name}</div>
+                <div class="sa-role">${agent.role}</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a href="tel:${agent.phone}" class="btn btn-outline" style="justify-content:center;font-size:12px;">📞 ${agent.phone}</a>
+              <a href="mailto:${agent.email}" class="btn btn-outline" style="justify-content:center;font-size:12px;">✉ Email Agent</a>
+            </div>
+          </div>
+
+          <!-- CONTACT FORM -->
+          <div class="sidebar-card">
+            <h4>Request a Showing</h4>
+            <div class="contact-form-mini">
+              <input class="form-control" type="text" placeholder="Your Name"/>
+              <input class="form-control" type="email" placeholder="Email Address"/>
+              <input class="form-control" type="tel" placeholder="Phone Number"/>
+              <select class="form-control">
+                <option>I'd like to schedule a tour</option>
+                <option>I have questions about this property</option>
+                <option>I'd like to make an offer</option>
+                <option>Mortgage pre-approval info</option>
+              </select>
+              <textarea class="form-control" rows="3" placeholder="Additional message..."></textarea>
+              <button class="btn btn-gold" style="justify-content:center;" onclick="alert('Inquiry sent! An agent will contact you shortly.')">Send Inquiry</button>
+            </div>
+          </div>
+
+          <!-- MORTGAGE QUICK CALC -->
+          ${prop.type === 'sale' ? `
+          <div class="sidebar-card">
+            <h4>Mortgage Estimate</h4>
+            <div style="text-align:center;padding:16px 0;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Est. Monthly Payment</div>
+              <div style="font-family:'Playfair Display',serif;font-size:36px;color:var(--gold);" id="quickMortgage">—</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">20% down · 30yr · 6.5% rate</div>
+            </div>
+            <a href="calculator.html?price=${prop.price}" class="btn btn-outline" style="width:100%;justify-content:center;font-size:12px;">Full Calculator →</a>
+          </div>` : ''}
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      ${related.length > 0 ? `
+      <div style="padding-bottom:80px;">
+        <div class="section-label">Similar Properties</div>
+        <div class="related-grid">
+          ${related.map(renderPropCard).join('')}
+        </div>
+      </div>` : ''}
+    </div>
+  `;
+
+  // Quick mortgage calc
+  if (prop.type === 'sale') {
+    const result = calcMortgage({ price: prop.price, downPct: 20, rate: 6.5, termYrs: 30 });
+    document.getElementById('quickMortgage').textContent = fmtUSD(result.total) + '/mo';
+  }
+
+  setTimeout(() => initReveal(), 50);
+});
+</script>
+
+<script>injectFooter();</script>
+</body>
+</html>

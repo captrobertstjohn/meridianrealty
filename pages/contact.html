@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Meridian Realty Group</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    .page-hero {
+      padding-top: calc(var(--nav-h) + 72px);
+      padding-bottom: 72px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      padding: 72px 0 96px;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 40px; }
+    .ci-item {}
+    .ci-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+    }
+    .ci-item h3 { font-size: 18px; font-weight: 400; margin-bottom: 6px; }
+    .ci-item p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+    .ci-item a { color: var(--gold); }
+
+    .office-hours { display: flex; flex-direction: column; gap: 8px; }
+    .oh-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text2); padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .oh-row .day { color: var(--text); }
+    .oh-row .hrs { color: var(--gold); }
+    .oh-row .closed { color: var(--muted); }
+
+    .contact-form-section {}
+    .cf-title { font-size: 26px; font-weight: 400; margin-bottom: 6px; }
+    .cf-sub { font-size: 14px; color: var(--text2); margin-bottom: 32px; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .success-banner {
+      display: none;
+      background: rgba(26,122,80,0.15);
+      border: 1px solid rgba(168,240,200,0.3);
+      color: var(--green-lt);
+      padding: 16px 20px;
+      font-size: 14px;
+    }
+
+    /* AGENTS QUICK CONTACT */
+    .agents-contact { padding: 80px 0; background: var(--bg2); border-top: 1px solid var(--border); }
+    .agents-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 48px; }
+    .aq-card {
+      background: var(--card); padding: 28px 20px; text-align: center;
+      border: 1px solid var(--border); transition: border-color 0.3s;
+    }
+    .aq-card:hover { border-color: rgba(200,169,110,0.3); }
+    .aq-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--bg3); border: 2px solid rgba(200,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold);
+      margin: 0 auto 14px;
+    }
+    .aq-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .aq-role { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .aq-phone { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+
+    /* MAP BAND */
+    .map-band {
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      padding: 64px 0;
+    }
+    .map-placeholder-lg {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      height: 280px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+      color: var(--muted); font-size: 14px;
+      margin-top: 32px;
+    }
+    .map-placeholder-lg .icon { font-size: 48px; }
+
+    @media (max-width: 1024px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      .agents-quick { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+      .agents-quick { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<script src="../js/global.js"></script>
+<script>injectNav('Contact');</script>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb" style="margin-bottom:16px;">
+      <a href="../index.html">Home</a><span class="sep">›</span><span class="current">Contact</span>
+    </div>
+    <div class="eyebrow" style="margin-bottom:14px;">Get In Touch</div>
+    <h1 style="font-size:clamp(28px,4vw,54px);font-weight:400;">
+      Let's Start a<br><em style="font-style:italic;color:var(--gold)">Conversation</em>
+    </h1>
+    <p style="color:var(--text2);max-width:460px;margin-top:18px;font-size:15px;">Whether you're buying, selling, renting, or investing — our team is ready to help you move forward with confidence.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="contact-layout">
+
+    <!-- INFO -->
+    <div class="contact-info">
+      <div class="ci-item reveal">
+        <div class="ci-label">Main Office</div>
+        <h3>Meridian Realty Group</h3>
+        <p>450 Park Avenue, Suite 2100<br>New York, NY 10022</p>
+      </div>
+      <div class="ci-item reveal">
+        <div class="ci-label">Phone</div>
+        <h3><a href="tel:+12125550180">+1 (212) 555-0180</a></h3>
+        <p>Available during office hours. After-hours calls may be returned the next business day.</p>
+      </div>
+      <div class="ci-item reveal">
+        <div class="ci-label">Email</div>
+        <h3><a href="mailto:hello@meridianrealty.com">hello@meridianrealty.com</a></h3>
+        <p>We respond to all inquiries within 24 hours, typically much sooner.</p>
+      </div>
+      <div class="ci-item reveal">
+        <div class="ci-label">Office Hours</div>
+        <div class="office-hours">
+          <div class="oh-row"><span class="day">Monday – Thursday</span><span class="hrs">9:00 AM – 6:00 PM</span></div>
+          <div class="oh-row"><span class="day">Friday</span><span class="hrs">9:00 AM – 5:00 PM</span></div>
+          <div class="oh-row"><span class="day">Saturday</span><span class="hrs">10:00 AM – 4:00 PM</span></div>
+          <div class="oh-row"><span class="day">Sunday</span><span class="closed">Closed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form-section reveal">
+      <h2 class="cf-title">Send Us a Message</h2>
+      <p class="cf-sub">Fill out the form and a dedicated agent will reach out within 24 hours.</p>
+      <div class="success-banner" id="successBanner">
+        ✓ Thank you! We've received your message and will be in touch shortly.
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>First Name</label>
+            <input class="form-control" type="text" required placeholder="Jane"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input class="form-control" type="text" required placeholder="Smith"/>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input class="form-control" type="email" required placeholder="jane@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input class="form-control" type="tel" placeholder="+1 (555) 000-0000"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>I'm Looking To</label>
+          <select class="form-control" required>
+            <option value="">Select an option...</option>
+            <option>Buy a Property</option>
+            <option>Rent a Property</option>
+            <option>Sell My Property</option>
+            <option>Invest in Real Estate</option>
+            <option>Commercial Inquiry</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Budget / Price Range</label>
+            <select class="form-control">
+              <option value="">Any</option>
+              <option>Under $200,000</option>
+              <option>$200k – $500k</option>
+              <option>$500k – $1M</option>
+              <option>$1M – $3M</option>
+              <option>$3M+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Agent</label>
+            <select class="form-control">
+              <option value="">No Preference</option>
+              <option>Sophia Merritt</option>
+              <option>Marcus Chen</option>
+              <option>Amara Osei</option>
+              <option>Rafael Voss</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea class="form-control" rows="5" placeholder="Tell us more about what you're looking for — location, timeline, must-haves, etc."></textarea>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-gold">Send Message</button>
+          <p style="font-size:12px;color:var(--muted);">Your information is kept private and never sold.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- AGENT QUICK CONTACT -->
+<div class="agents-contact">
+  <div class="container">
+    <div class="eyebrow reveal" style="margin-bottom:14px;">Direct Lines</div>
+    <h2 style="font-size:clamp(24px,3vw,40px);font-weight:400;" class="reveal">Contact an Agent Directly</h2>
+    <div class="agents-quick" id="agentsQuick"></div>
+  </div>
+</div>
+
+<!-- MAP BAND -->
+<div class="map-band">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom:12px;">Our Office</div>
+    <h2 style="font-size:22px;font-weight:400;">450 Park Avenue, Suite 2100 — New York, NY 10022</h2>
+    <div class="map-placeholder-lg">
+      <div class="icon">🗺</div>
+      <div>Interactive map — integrate Google Maps or Mapbox here</div>
+      <div style="font-size:11px;letter-spacing:0.12em;">See DEPLOY.md for integration instructions</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const banner = document.getElementById('successBanner');
+  banner.style.display = 'block';
+  e.target.reset();
+  setTimeout(() => { banner.style.display = 'none'; }, 6000);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('agentsQuick').innerHTML = AGENTS.map(a => `
+    <div class="aq-card reveal">
+      <div class="aq-avatar">${a.initials}</div>
+      <div class="aq-name">${a.name}</div>
+      <div class="aq-role">${a.role}</div>
+      <div class="aq-phone">${a.phone}</div>
+      <a href="tel:${a.phone}" class="btn btn-ghost" style="width:100%;justify-content:center;font-size:11px;padding:10px;">Call Now</a>
+    </div>`).join('');
+  setTimeout(() => initReveal(), 50);
+});
+</script>
+
+<script>injectFooter();</script>
+</body>
+</html>
